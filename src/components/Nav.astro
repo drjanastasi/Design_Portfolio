@@ -30,7 +30,7 @@ const languages = ['EN', 'PL', 'UA'];
     <ul class="languages" aria-label="Language">
       {languages.map((code) => <li aria-current={code === 'EN' ? 'true' : undefined}>{code}</li>)}
     </ul>
-    <Button href="#" strong>Let's talk</Button>
+    <Button href="#">Let's talk</Button>
   </div>
 </header>
 
@@ -77,7 +77,7 @@ const languages = ['EN', 'PL', 'UA'];
 
   .languages {
     display: flex;
-    gap: calc(18 * var(--u));
+    gap: calc(16 * var(--u));
     color: var(--color-text-muted);
     font-size: calc(20 * var(--u));
     font-weight: 600;

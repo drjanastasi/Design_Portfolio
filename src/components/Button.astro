@@ -2,13 +2,12 @@
 interface Props {
   href: string;
   variant?: 'primary' | 'secondary';
-  strong?: boolean;
 }
 
-const { href, variant = 'secondary', strong = false } = Astro.props;
+const { href, variant = 'secondary' } = Astro.props;
 ---
 
-<a href={href} class:list={['button', variant, { strong }]}><slot /></a>
+<a href={href} class:list={['button', variant]}><slot /></a>
 
 <style>
   .button {
@@ -23,10 +22,6 @@ const { href, variant = 'secondary', strong = false } = Astro.props;
     transition: filter 0.2s, background-color 0.2s;
   }
 
-  .strong {
-    font-weight: 700;
-  }
-
   .primary {
     background: var(--color-accent);
     color: var(--color-on-accent);
@@ -39,11 +34,11 @@ const { href, variant = 'secondary', strong = false } = Astro.props;
 
   .secondary {
     border: 1.5px solid var(--color-accent);
-    background: rgba(19, 21, 42, 0.44);
+    background: var(--color-surface-strong);
     color: var(--color-text);
   }
 
   .secondary:hover {
-    background: rgba(92, 200, 255, 0.14);
+    background: rgba(92, 200, 255, 0.16);
   }
 </style>

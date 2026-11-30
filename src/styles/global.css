@@ -2,6 +2,7 @@
 :root {
   --color-bg: #0a0f1c;
   --color-surface: rgba(17, 26, 46, 0.2);
+  --color-surface-strong: rgba(17, 26, 46, 0.44);
   --color-border: #24324f;
   --color-accent: #5cc8ff;
   --color-text: #e6edf7;

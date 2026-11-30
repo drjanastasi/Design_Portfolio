@@ -18,9 +18,9 @@ const { number, title, meta } = Astro.props;
   .item {
     display: flex;
     align-items: baseline;
-    /* 14 rather than the design's 16, so the longest row still fits with spaced digits. */
-    gap: calc(14 * var(--u));
-    padding: calc(10 * var(--u)) 0;
+    /* A wider gap would not fit the longest row next to the spaced digits. */
+    gap: calc(12 * var(--u));
+    padding: calc(8 * var(--u)) 0;
     border-bottom: 1px solid var(--color-border);
     line-height: 1.366;
     white-space: nowrap;
@@ -31,9 +31,9 @@ const { number, title, meta } = Astro.props;
     font-family: var(--font-display);
     font-size: calc(24 * var(--u));
     font-weight: 500;
-    letter-spacing: calc(5 * var(--u));
+    letter-spacing: calc(4 * var(--u));
     /* Cancel the spacing added after the last digit, so the gap to the title stays. */
-    margin-right: calc(-5 * var(--u));
+    margin-right: calc(-4 * var(--u));
   }
 
   .title {
