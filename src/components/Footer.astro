@@ -1,0 +1,137 @@
+---
+import { CONTACT_EMAIL } from '../lib/contact';
+
+// Social profiles aren't set up yet, so those links are placeholders.
+const pages = [
+  { label: 'Work', href: '#work' },
+  { label: 'Process', href: '#process' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+];
+const elsewhere = [
+  { label: 'Email', href: `mailto:${CONTACT_EMAIL}` },
+  { label: 'LinkedIn', href: '#' },
+  { label: 'Behance', href: '#' },
+  { label: 'Telegram', href: '#' },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="top">
+    <div class="brand">
+      <a class="logo" href="/" aria-label="Anastasiia Romashchenko — home">AR<span>.</span></a>
+      <p>Product designer for e-commerce and mobile.</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2>Pages</h2>
+      <ul>
+        {pages.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Elsewhere</h2>
+      <ul>
+        {elsewhere.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+
+  <p class="legal">© {year} Anastasiia Romashchenko</p>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(64 * var(--u)) calc(80 * var(--u)) calc(48 * var(--u));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    gap: calc(64 * var(--u));
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .logo {
+    align-self: flex-start;
+    font-family: var(--family-display);
+    font-size: calc(36 * var(--u));
+    font-weight: 700;
+  }
+
+  .logo span {
+    color: var(--color-accent);
+  }
+
+  .brand p {
+    max-width: calc(360 * var(--u));
+    color: var(--color-text-muted);
+    font-size: var(--font-body-size);
+    line-height: var(--font-body-line);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-m);
+    color: var(--color-accent);
+    font-size: var(--font-caption-size);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: var(--font-caption-line);
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  li a {
+    color: var(--color-text-muted);
+    font-size: var(--font-body-size);
+    line-height: var(--font-body-line);
+    transition: color 0.2s;
+  }
+
+  li a:hover {
+    color: var(--color-text);
+  }
+
+  .legal {
+    padding-top: var(--space-l);
+    border-top: 1px solid var(--color-line);
+    color: var(--color-text-muted);
+    font-size: var(--font-caption-size);
+    font-weight: var(--font-caption-weight);
+    line-height: var(--font-caption-line);
+  }
+
+  @media (max-width: 899px) {
+    .footer {
+      padding: 48px 24px 32px;
+    }
+
+    .top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 24px;
+    }
+
+    .brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
