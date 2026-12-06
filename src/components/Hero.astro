@@ -51,7 +51,7 @@ const work = [
         </p>
         <div class="ctas">
           <Button href="#work" variant="primary">View case studies</Button>
-          <Button href="#">Download CV</Button>
+          <Button href="#contact">Let's talk</Button>
         </div>
       </div>
 
@@ -69,7 +69,8 @@ const work = [
   .hero {
     position: relative;
     min-height: max(100vh, calc(980 * var(--u)));
-    overflow: hidden;
+    /* Clip only sideways: the bottom glow must fade out into the next section, not end in a hard edge. */
+    overflow-x: clip;
   }
 
   /* Glows are placed against the centred 1440px frame but only clipped by .hero. */
@@ -119,28 +120,28 @@ const work = [
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: calc(32 * var(--u));
+    gap: var(--space-xl);
   }
 
   .badge {
-    padding: calc(8 * var(--u)) calc(16 * var(--u));
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
     background: var(--color-surface);
-    font-size: max(12px, calc(16 * var(--u)));
-    font-weight: 500;
-    line-height: 1.366;
+    font-size: var(--font-caption-size);
+    font-weight: var(--font-caption-weight);
+    line-height: var(--font-caption-line);
   }
 
   h1 {
     display: flex;
     flex-direction: column;
-    gap: calc(32 * var(--u));
-    font-family: var(--font-display);
-    font-size: calc(96 * var(--u));
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1;
+    gap: var(--space-xl);
+    font-family: var(--family-display);
+    font-size: var(--font-display-size);
+    font-weight: var(--font-display-weight);
+    line-height: var(--font-display-line);
+    letter-spacing: var(--font-display-tracking);
   }
 
   h1 i {
@@ -151,8 +152,9 @@ const work = [
   .media {
     display: block;
     width: 100%;
-    height: calc(378 * var(--u));
-    border-radius: 18px;
+    height: auto;
+    aspect-ratio: var(--ratio-portrait);
+    border-radius: var(--radius-card);
     /* The primary button's glow at half its strength. */
     filter: drop-shadow(0 0 calc(14 * var(--u)) rgba(92, 200, 255, 0.175));
     object-fit: cover;
@@ -164,14 +166,15 @@ const work = [
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: calc(32 * var(--u));
+    gap: var(--space-xl);
   }
 
   .intro p {
     max-width: calc(600 * var(--u));
     color: var(--color-text-muted);
-    font-size: calc(24 * var(--u));
-    line-height: 1.5;
+    font-size: var(--font-lead-size);
+    font-weight: var(--font-lead-weight);
+    line-height: var(--font-lead-line);
   }
 
   .intro strong {
@@ -183,23 +186,23 @@ const work = [
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: calc(16 * var(--u));
+    gap: var(--space-m);
   }
 
   .work {
     display: flex;
     flex-direction: column;
-    gap: calc(8 * var(--u));
+    gap: var(--space-xs);
     justify-self: end;
     width: calc(565 * var(--u));
   }
 
   h2 {
     color: var(--color-text-muted);
-    font-size: max(12px, calc(16 * var(--u)));
+    font-size: var(--font-caption-size);
     font-weight: 700;
     letter-spacing: 0.14em;
-    line-height: 1.366;
+    line-height: var(--font-caption-line);
   }
 
   @media (max-width: 899px) {
@@ -214,14 +217,19 @@ const work = [
     }
 
     h1 {
-      /* "DESIGNER." is the longest line; keep it inside the screen. */
-      font-size: min(72px, calc((100vw - 48px) / 6.8));
       gap: 0.25em;
     }
 
-    .media {
-      height: auto;
-      aspect-ratio: 572 / 378;
+    /* The desktop offsets are tied to the centred 1440px frame and land off-screen here. */
+    .glow-top {
+      top: -300px;
+      right: -420px;
+      left: auto;
+    }
+
+    .glow-bottom {
+      top: 380px;
+      left: -300px;
     }
 
     .work {

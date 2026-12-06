@@ -1,0 +1,217 @@
+---
+import Button from './Button.astro';
+
+const facts = [
+  { label: 'Experience', value: '1 year', note: 'Certified courses, practice, freelance' },
+  { label: 'Focus', value: 'E-commerce & mobile', note: 'From first click to daily habit' },
+  { label: 'Format', value: 'Remote or hybrid', note: 'Hybrid in Kielce, Kraków, Warsaw' },
+  { label: 'Looking for', value: 'Full-time role', note: 'Product, agency or in-house' },
+];
+const tools = ['Figma', 'Photoshop', 'Illustrator'];
+---
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="text">
+    <h2 id="about-title">
+      <span>ABOUT</span>
+      <span>ME<i>.</i></span>
+    </h2>
+    <p>
+      I'm a product designer with <strong>one year of experience</strong>, built through certified
+      courses, hands-on practice and freelance work. I focus on e-commerce and mobile products, and
+      I'm looking for a full-time role where I can keep growing.
+    </p>
+    <div class="ctas">
+      <Button href="#" variant="primary">More about me</Button>
+      <Button href="#">Download CV</Button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <dl class="facts">
+      {
+        facts.map((fact) => (
+          <div class="fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+            <dd class="note">{fact.note}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="tools">
+      <span class="label">Tools</span>
+      <ul>
+        {tools.map((tool) => <li>{tool}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: calc(64 * var(--u));
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(96 * var(--u)) calc(80 * var(--u)) calc(120 * var(--u));
+  }
+
+  .text,
+  .panel {
+    position: relative;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xl);
+  }
+
+  h2 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    font-family: var(--family-display);
+    font-size: var(--font-display-size);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    line-height: var(--font-display-line);
+  }
+
+  h2 i {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  .text p {
+    max-width: calc(600 * var(--u));
+    color: var(--color-text-muted);
+    font-size: var(--font-lead-size);
+    font-weight: var(--font-lead-weight);
+    line-height: var(--font-lead-line);
+  }
+
+  .text strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding: var(--space-xl);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: linear-gradient(160deg, rgba(92, 200, 255, 0.08), transparent 55%),
+      var(--color-surface);
+  }
+
+  /* Bright edge along the top of the panel, same as the process cards. */
+  .panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: var(--space-xl);
+    right: var(--space-xl);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    opacity: 0.5;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-l);
+    margin: 0;
+  }
+
+  .fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--color-line);
+  }
+
+  dt,
+  .label {
+    color: var(--color-accent);
+    font-size: var(--font-caption-size);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: var(--font-caption-line);
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--font-label-size);
+    font-weight: var(--font-heading-weight);
+    line-height: var(--font-label-line);
+  }
+
+  .note {
+    color: var(--color-text-muted);
+    font-size: var(--font-caption-size);
+    font-weight: var(--font-caption-weight);
+    line-height: var(--font-caption-line);
+  }
+
+  .tools {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .tools ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .tools li {
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid rgba(92, 200, 255, 0.4);
+    border-radius: var(--radius-control);
+    background: rgba(92, 200, 255, 0.1);
+    font-size: var(--font-caption-size);
+    font-weight: 600;
+    line-height: var(--font-caption-line);
+  }
+
+  @media (max-width: 899px) {
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding: 64px 24px 80px;
+    }
+
+    h2 {
+      gap: 0.25em;
+    }
+
+    .panel {
+      padding: 24px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

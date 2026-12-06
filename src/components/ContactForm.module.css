@@ -1,0 +1,114 @@
+.panel {
+  position: relative;
+  padding: var(--space-xl);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: linear-gradient(160deg, rgba(92, 200, 255, 0.08), transparent 55%),
+    var(--color-surface);
+}
+
+/* Bright edge along the top, same as the other panels. */
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--space-xl);
+  right: var(--space-xl);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  opacity: 0.5;
+}
+
+.form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-m) var(--space-l);
+  border: 1.5px solid var(--color-danger);
+  border-radius: var(--radius-card);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+}
+
+.summary:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.summaryTitle {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line);
+}
+
+.summaryList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.summary a {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.summary a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.submit {
+  align-self: flex-start;
+  min-width: calc(260 * var(--u));
+  padding: var(--space-m) calc(56 * var(--u));
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: var(--color-canvas);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  line-height: var(--font-button-line);
+  filter: drop-shadow(0 0 calc(14 * var(--u)) rgba(92, 200, 255, 0.35));
+  transition: filter 0.2s;
+}
+
+.submit:hover:not(:disabled) {
+  filter: drop-shadow(0 0 calc(22 * var(--u)) rgba(92, 200, 255, 0.6));
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 4px;
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.status p {
+  font-size: var(--font-lead-size);
+  line-height: var(--font-lead-line);
+}

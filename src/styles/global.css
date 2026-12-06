@@ -1,19 +1,67 @@
-/* Design tokens — mirror the Figma variables. */
+/* Design tokens, named by role. Sizes follow the 1440px Figma frame. */
 :root {
-  --color-bg: #0a0f1c;
-  --color-surface: rgba(17, 26, 46, 0.2);
-  --color-surface-strong: rgba(17, 26, 46, 0.44);
-  --color-border: #24324f;
+  /* One design pixel of the 1440px Figma frame; shrinks on narrower screens. */
+  --u: min(1px, calc(100vw / 1440));
+
+  /* Colour */
+  --color-canvas: #0a0f1c; /* page background; text on accent or danger */
+  --color-surface: #111a2e; /* cards, badge, secondary button */
+  --color-line: #24324f; /* decorative only: dividers, card frames */
   --color-accent: #5cc8ff;
   --color-text: #e6edf7;
   --color-text-muted: #8a94a6;
-  --color-on-accent: #0a0f1c;
+  --color-danger: #ff6b6b;
+  /* Borders of form fields and unfilled buttons: at least 3:1 on the canvas. */
+  --color-line-control: var(--color-text-muted);
 
-  --font-display: 'Unbounded Variable', sans-serif;
-  --font-body: 'Manrope Variable', sans-serif;
+  /* Type */
+  --family-display: 'Unbounded Variable', sans-serif;
+  --family-body: 'Manrope Variable', sans-serif;
 
-  /* One design pixel of the 1440px Figma frame; shrinks on narrower screens. */
-  --u: min(1px, calc(100vw / 1440));
+  --font-caption-size: max(12px, calc(16 * var(--u)));
+  --font-caption-line: 1.366;
+  --font-caption-weight: 500;
+
+  --font-body-size: calc(20 * var(--u));
+  --font-body-line: 1.5;
+  --font-body-weight: 400;
+
+  --font-lead-size: calc(24 * var(--u));
+  --font-lead-line: 1.5;
+  --font-lead-weight: 400;
+
+  --font-heading-size: calc(32 * var(--u));
+  --font-heading-line: 1.366;
+  --font-heading-weight: 600;
+
+  --font-display-size: calc(96 * var(--u));
+  --font-display-line: 1;
+  --font-display-weight: 700;
+  --font-display-tracking: -0.02em;
+
+  --font-label-size: calc(24 * var(--u));
+  --font-label-line: 1.366;
+  --font-label-weight: 500;
+
+  --font-button-size: calc(24 * var(--u));
+  --font-button-line: 1.366;
+  --font-button-weight: 600;
+
+  /* Spacing */
+  --space-xs: calc(8 * var(--u));
+  --space-s: calc(12 * var(--u));
+  --space-m: calc(16 * var(--u));
+  --space-l: calc(24 * var(--u));
+  --space-xl: calc(32 * var(--u));
+
+  /* Corner radius */
+  --radius-control: 999px;
+  --radius-card: 18px;
+  --radius-field: 12px;
+
+  /* Image proportions (width / height) */
+  --ratio-portrait: 3 / 2;
+  --ratio-cover: 16 / 10;
 
   color-scheme: dark;
 }
@@ -35,10 +83,12 @@ html {
 }
 
 body {
+  /* Anchors the page-wide glows. */
+  position: relative;
   margin: 0;
-  background: var(--color-bg);
+  background: var(--color-canvas);
   color: var(--color-text);
-  font-family: var(--font-body);
+  font-family: var(--family-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -70,5 +120,7 @@ a:focus-visible {
 @media (max-width: 899px) {
   :root {
     --u: 0.75px;
+    /* "DESIGNER." is the longest line; keep it inside the screen. */
+    --font-display-size: min(72px, calc((100vw - 48px) / 6.8));
   }
 }

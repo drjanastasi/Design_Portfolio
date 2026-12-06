@@ -19,32 +19,34 @@ const { number, title, meta } = Astro.props;
     display: flex;
     align-items: baseline;
     /* A wider gap would not fit the longest row next to the spaced digits. */
-    gap: calc(12 * var(--u));
-    padding: calc(8 * var(--u)) 0;
-    border-bottom: 1px solid var(--color-border);
-    line-height: 1.366;
+    gap: var(--space-s);
+    padding: var(--space-xs) 0;
+    border-bottom: 1px solid var(--color-line);
     white-space: nowrap;
   }
 
   .number {
     color: var(--color-accent);
-    font-family: var(--font-display);
-    font-size: calc(24 * var(--u));
-    font-weight: 500;
+    font-family: var(--family-display);
+    font-size: var(--font-label-size);
+    font-weight: var(--font-label-weight);
+    line-height: var(--font-label-line);
     letter-spacing: calc(4 * var(--u));
     /* Cancel the spacing added after the last digit, so the gap to the title stays. */
     margin-right: calc(-4 * var(--u));
   }
 
   .title {
-    font-size: calc(32 * var(--u));
-    font-weight: 600;
+    font-size: var(--font-heading-size);
+    font-weight: var(--font-heading-weight);
+    line-height: var(--font-heading-line);
   }
 
   .meta {
     color: var(--color-text-muted);
-    font-size: calc(24 * var(--u));
-    font-weight: 500;
+    font-size: var(--font-label-size);
+    font-weight: var(--font-label-weight);
+    line-height: var(--font-label-line);
   }
 
   @media (max-width: 599px) {

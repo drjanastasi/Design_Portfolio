@@ -1,0 +1,48 @@
+---
+// Blue glows scattered along the page edges, below the hero's own two.
+// `top` is a share of the page height, so the glows keep their rhythm as sections change;
+// `side` is the edge the glow sticks to and `offset` pushes it past that edge.
+const glows = [
+  { src: 'bottom', size: 800, side: 'right', offset: -300, top: 28, opacity: 1 },
+  { src: 'top', size: 1000, side: 'left', offset: -420, top: 38, opacity: 0.9 },
+  { src: 'top', size: 700, side: 'right', offset: -180, top: 49, opacity: 1 },
+  { src: 'bottom', size: 900, side: 'left', offset: -260, top: 60, opacity: 1 },
+  { src: 'top', size: 1100, side: 'right', offset: -460, top: 71, opacity: 0.8 },
+  { src: 'bottom', size: 700, side: 'left', offset: 120, top: 84, opacity: 1 },
+  { src: 'top', size: 800, side: 'right', offset: 60, top: 94, opacity: 0.9 },
+];
+---
+
+<div class="glows" aria-hidden="true">
+  {
+    glows.map((glow) => (
+      <img
+        src={`/assets/glow-${glow.src}.svg`}
+        width={glow.size}
+        height={glow.size}
+        alt=""
+        loading="lazy"
+        style={`--size:${glow.size};--offset:${glow.offset};--top:${glow.top}%;--opacity:${glow.opacity};${glow.side}:calc(var(--offset) * var(--u));`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .glows {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  img {
+    position: absolute;
+    top: var(--top);
+    width: calc(var(--size) * var(--u));
+    height: calc(var(--size) * var(--u));
+    opacity: var(--opacity);
+    /* Centre each glow on its `top` line. */
+    transform: translateY(-50%);
+  }
+</style>

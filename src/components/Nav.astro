@@ -4,8 +4,8 @@ import Button from './Button.astro';
 // Pages other than the home screen don't exist yet, so their links are placeholders.
 const links = [
   { label: 'Work', href: '#work', current: true },
-  { label: 'Process', href: '#' },
-  { label: 'About', href: '#' },
+  { label: 'Process', href: '#process' },
+  { label: 'About', href: '#about' },
   { label: 'CV', href: '#' },
 ];
 const languages = ['EN', 'PL', 'UA'];
@@ -30,7 +30,7 @@ const languages = ['EN', 'PL', 'UA'];
     <ul class="languages" aria-label="Language">
       {languages.map((code) => <li aria-current={code === 'EN' ? 'true' : undefined}>{code}</li>)}
     </ul>
-    <Button href="#">Let's talk</Button>
+    <Button href="#contact">Let's talk</Button>
   </div>
 </header>
 
@@ -43,7 +43,7 @@ const languages = ['EN', 'PL', 'UA'];
   }
 
   .logo {
-    font-family: var(--font-display);
+    font-family: var(--family-display);
     font-size: calc(36 * var(--u));
     font-weight: 700;
   }
@@ -55,8 +55,9 @@ const languages = ['EN', 'PL', 'UA'];
   .links {
     display: flex;
     gap: calc(40 * var(--u));
-    font-size: calc(24 * var(--u));
-    font-weight: 500;
+    font-size: var(--font-label-size);
+    font-weight: var(--font-label-weight);
+    line-height: var(--font-label-line);
   }
 
   .links a {
@@ -72,15 +73,16 @@ const languages = ['EN', 'PL', 'UA'];
   .actions {
     display: flex;
     align-items: center;
-    gap: calc(24 * var(--u));
+    gap: var(--space-l);
   }
 
   .languages {
     display: flex;
-    gap: calc(16 * var(--u));
+    gap: var(--space-m);
     color: var(--color-text-muted);
-    font-size: calc(20 * var(--u));
+    font-size: var(--font-body-size);
     font-weight: 600;
+    line-height: var(--font-body-line);
     letter-spacing: 0.06em;
   }
 
