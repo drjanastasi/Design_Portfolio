@@ -5,6 +5,9 @@ export const MESSAGE_MAX = 1000;
 /** Bait field for bots. Neutral name so browsers don't autofill it. */
 export const TRAP_FIELD = 'extra_ref';
 
+/** Where applications go; also shown to visitors when sending fails. */
+export const CONTACT_EMAIL = 'anastasiy280805@gmail.com';
+
 export const copy = {
   eyebrow: 'Contact',
   title: 'CONTACT',
@@ -24,7 +27,7 @@ export const copy = {
   errorPrefix: 'Error:',
   summaryTitle: 'Please fix the errors in the form',
   failedTitle: 'Could not send',
-  failedText: 'Something went wrong. Please try again in a moment.',
+  failedText: `Your message was not sent. Try again or write to me at ${CONTACT_EMAIL}.`,
   submit: 'Send message',
   submitting: 'Sending…',
   success: 'Thank you! Your message has been received.',
