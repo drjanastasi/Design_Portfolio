@@ -5,15 +5,15 @@
 ## Шапка (`src/components/Nav.astro`)
 
 - Логотип «AR.» → `/`.
-- Меню: Work (`/#work`, позначене як поточне), Process (`/#process`), About (`/about`, окрема сторінка), Contact (`/#contact`; стане адресою сторінки «Контакти», коли вона з'явиться).
+- Меню: Work (`/#work`, позначене як поточне), Process (`/#process`), About (`/about`, окрема сторінка), Contact (`/contact`, окрема сторінка).
 - Перемикач мови EN / PL / UA — поки лише макет, активна EN.
-- Кнопка «Let's talk» → `/#contact`.
+- Кнопка «Let's talk» → `/contact`.
 - На вузьких екранах (до 899 px) меню переходить на другий рядок.
 
 ## Футер (`src/components/Footer.astro`)
 
 - Бренд: логотип і рядок «Product designer for e-commerce and mobile.».
-- «Pages»: Work, Process, About, Contact (`/#work`, `/#process`, `/#about`, `/#contact`).
+- «Pages»: Work, Process, About, Contact (`/#work`, `/#process`, `/#about`, `/contact`).
 - «Elsewhere»: Email (справжня пошта), LinkedIn, Behance, Telegram (`#`, заглушки до посилань).
 - Рядок з роком і ім'ям внизу.
 

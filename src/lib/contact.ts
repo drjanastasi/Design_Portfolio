@@ -70,3 +70,80 @@ export function validate(values: Values): Errors {
   else if (values.message.length > MESSAGE_MAX) errors.message = copy.errors.messageLong;
   return errors;
 }
+
+/** Texts of the /contact page that are not part of the form. */
+export const contactPage = {
+  eyebrow: 'Contact',
+  title: 'CONTACT',
+  lead: 'Tell me about your task or just say hello.',
+  note: 'In your first message, tell me about the product and what you want to improve. A finished brief is not needed.',
+  response: {
+    label: 'Reply time',
+    value: '1 working day',
+    text: 'By email and through the form. Other channels may take longer.',
+  },
+  rows: {
+    email: 'Email',
+    linkedin: 'LinkedIn',
+    behance: 'Behance',
+    telegram: 'Telegram',
+  },
+  copy: 'Copy email',
+  copied: 'Copied',
+  soon: 'Link coming soon',
+  steps: {
+    eyebrow: 'How it works',
+    title: 'AFTER YOUR MESSAGE',
+    items: [
+      {
+        title: 'You write',
+        text: 'By email, through the form or on LinkedIn. Tell me about the product and what you want to improve.',
+      },
+      { title: 'I reply', text: 'Within one working day, to your email.' },
+      {
+        title: 'We talk',
+        text: 'We agree on the next step: an intro call, a test task or an interview.',
+      },
+    ],
+  },
+  faq: {
+    eyebrow: 'Questions',
+    title: 'COMMON QUESTIONS',
+    lead: "What recruiters usually ask before a first call. Can't find yours? Write to me directly.",
+    button: 'Ask a question',
+    items: [
+      {
+        question: 'Are you open to a full-time role?',
+        answer:
+          'Yes. I am looking for a full-time job in a team: remote across Ukraine and Europe, or hybrid in Poland (Kielce, Kraków, Warsaw).',
+      },
+      {
+        question: 'How much experience do you have?',
+        answer:
+          'About one year: certified courses, practice next to developers, and freelance work. Three case studies are on the site.',
+      },
+      {
+        question: 'Are your case studies real client work?',
+        answer:
+          'No, they are learning projects from courses, with no release. Each case ends with how I would test the solution and which metrics I would track.',
+      },
+      {
+        question: 'Which tools do you use?',
+        answer: 'Figma, Adobe Photoshop and Adobe Illustrator.',
+      },
+      {
+        question: 'Do you work with developers?',
+        answer:
+          'Yes. I did my practice next to developers, so I understand the basics of their side and can talk to them easily.',
+      },
+      {
+        question: 'What kind of companies are you looking at?',
+        answer: 'International, Polish and Ukrainian companies, both agencies and product teams.',
+      },
+    ],
+  },
+  form: {
+    eyebrow: 'Form',
+    title: 'OR WRITE HERE',
+  },
+} as const;

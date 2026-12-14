@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactIntro from '../components/sections/ContactIntro.astro';
+import ContactSteps from '../components/sections/ContactSteps.astro';
+import ContactFaq from '../components/sections/ContactFaq.astro';
+import ContactFormSection from '../components/sections/ContactFormSection.astro';
+import { contactPage } from '../lib/contact';
+---
+
+<Layout
+  title="Contact — Anastasiia Romashchenko"
+  description="Looking for a product designer? Write to Anastasiia Romashchenko."
+>
+  <main>
+    <section id="contact-intro" aria-labelledby="contact-intro-title">
+      <ContactIntro />
+    </section>
+    <section id="contact-steps" aria-labelledby="contact-steps-title">
+      <ContactSteps />
+    </section>
+    <section id="contact-form" aria-labelledby="contact-title">
+      <ContactFormSection
+        title={contactPage.form.title}
+        lead=""
+        eyebrow={{ number: '03', label: contactPage.form.eyebrow }}
+      />
+    </section>
+    <section id="contact-faq" aria-labelledby="contact-faq-title">
+      <ContactFaq />
+    </section>
+  </main>
+</Layout>

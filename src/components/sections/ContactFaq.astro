@@ -1,0 +1,153 @@
+---
+import Button from '../Button.astro';
+import Eyebrow from '../Eyebrow.astro';
+import { contactPage as t } from '../../lib/contact';
+---
+
+<div class="faq">
+  <div class="text">
+    <Eyebrow number="04">{t.faq.eyebrow}</Eyebrow>
+    <h2 id="contact-faq-title"><span>{t.faq.title}<i>.</i></span></h2>
+    <p>{t.faq.lead}</p>
+    <div><Button href="#contact-form">{t.faq.button}</Button></div>
+  </div>
+
+  <div class="list">
+    {
+      t.faq.items.map((item, index) => (
+        <details class="item">
+          <summary>
+            <span class="num">{String(index + 1).padStart(2, '0')}</span>
+            <span class="question">{item.question}</span>
+            <span class="icon" aria-hidden="true" />
+          </summary>
+          <p>{item.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: calc(64 * var(--u));
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(64 * var(--u)) calc(80 * var(--u)) calc(120 * var(--u));
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  h2 {
+    font-family: var(--family-display);
+    font-size: calc(var(--font-display-size) * 0.5);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    line-height: var(--font-display-line);
+  }
+
+  h2 i {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  .text p {
+    color: var(--color-text-muted);
+    font-size: var(--font-body-size);
+    line-height: var(--font-body-line);
+  }
+
+  .list {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .item {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-l) 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  .num {
+    color: var(--color-text-muted);
+    font-size: var(--font-caption-size);
+    font-weight: var(--font-caption-weight);
+    line-height: var(--font-caption-line);
+  }
+
+  .question {
+    font-size: var(--font-label-size);
+    font-weight: var(--font-heading-weight);
+    line-height: var(--font-label-line);
+  }
+
+  /* A plus that turns into a minus when the item is open. */
+  .icon {
+    position: relative;
+    width: var(--space-m);
+    height: var(--space-m);
+  }
+
+  .icon::before,
+  .icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-accent);
+    transition: transform 0.2s;
+  }
+
+  .icon::after {
+    transform: rotate(90deg);
+  }
+
+  details[open] .icon::after {
+    transform: rotate(0deg);
+  }
+
+  .item p {
+    max-width: calc(720 * var(--u));
+    padding: 0 0 var(--space-l) calc(var(--space-m) + var(--font-caption-size) * 1.2);
+    color: var(--color-text-muted);
+    font-size: var(--font-body-size);
+    line-height: var(--font-body-line);
+  }
+
+  @media (max-width: 899px) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding: 40px 24px 80px;
+    }
+
+    .item p {
+      padding-left: 0;
+    }
+  }
+</style>

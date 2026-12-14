@@ -10,7 +10,7 @@
 | `about-story` | `AboutStory.astro` | «MY PATH.»: університет (програмування) і дисципліна UX/UI торік; курси GoIT; практика у VirtusLab поруч із розробниками; три проєкти (Old Lion Publishing, фітнес-застосунок, Lviv Croissants) зроблені в команді. |
 | `about-approach` | `AboutApproach.astro` | «HOW I WORK.»: шість кроків процесу; найулюбленіші: дослідження, структурування, user flow, wireframes. Усі проєкти навчальні (GoIT), без релізу, кожен кейс закінчується тим, як би перевірила рішення. Кнопка «See the six steps» → `/#process`. |
 | `about-looking` | `AboutLooking.astro` | «WHAT I'M AFTER.»: фултайм у команді, де можна вести продукт від ідеї до релізу й далі; віддалено по Україні та Європі, гібрид у Польщі (Кельце, Краків, Варшава). Праворуч `FactsPanel`: Role, Format, Companies, Teams та інструменти (Figma, Photoshop, Illustrator). |
-| `about-contact` | `AboutContact.astro` | «LET'S TALK.», один рядок і дві кнопки: «Write to me» → `/#contact`, «See the work» → `/#work`. |
+| `about-contact` | `AboutContact.astro` | «LET'S TALK.», один рядок і дві кнопки: «Write to me» → `/contact`, «See the work» → `/#work`. |
 
 ## Поведінка по ширинах
 
@@ -26,11 +26,11 @@
 
 ## Посилання
 
-Усі веде на наявні сторінки й секції: `/#work`, `/#process`, `/#contact`. Заглушки `#` — лише в футері (LinkedIn, Behance, Telegram), до появи посилань.
+Усі веде на наявні сторінки й секції: `/#work`, `/#process`, `/contact`. Заглушки `#` — лише в футері (LinkedIn, Behance, Telegram), до появи посилань.
 
 ## Відкрито
 
 - Фото: тимчасове.
 - Рік дисципліни UX/UI написано як «last year»; варто замінити на рік.
 - Роль у командних проєктах не описана.
-- Сторінка «Контакти» окремо: коли з'явиться, кнопка «Write to me» і шапка мають вести на неї.
+- Кнопка «Write to me» вже веде на `/contact`; шапка й футер теж.

@@ -1,18 +1,30 @@
 ---
-import ContactForm from './ContactForm';
-import { copy } from '../lib/contact';
+import ContactForm from '../ContactForm';
+import Eyebrow from '../Eyebrow.astro';
+import { copy } from '../../lib/contact';
+
+// The heading and the form, shared by the home page and /contact. The page that uses it
+// provides the <section> with its own id; title and lead default to the form's own texts.
+interface Props {
+  title?: string;
+  lead?: string;
+  eyebrow?: { number: string; label: string };
+}
+
+const { title = copy.title, lead = copy.lead, eyebrow } = Astro.props;
 ---
 
-<section class="contact" id="contact" aria-labelledby="contact-title">
+<div class="contact">
   <div class="text">
+    {eyebrow && <Eyebrow number={eyebrow.number}>{eyebrow.label}</Eyebrow>}
     <h2 id="contact-title">
-      <span>{copy.title}<i>.</i></span>
+      <span>{title}<i>.</i></span>
     </h2>
-    <p>{copy.lead}</p>
+    {lead && <p>{lead}</p>}
   </div>
 
   <ContactForm client:load />
-</section>
+</div>
 
 <style>
   .contact {

@@ -4,7 +4,7 @@ import Hero from '../components/Hero.astro';
 import HeroGlows from '../components/HeroGlows.astro';
 import Process from '../components/Process.astro';
 import About from '../components/About.astro';
-import Contact from '../components/Contact.astro';
+import ContactFormSection from '../components/sections/ContactFormSection.astro';
 ---
 
 <Layout
@@ -15,5 +15,7 @@ import Contact from '../components/Contact.astro';
   <Hero />
   <Process />
   <About />
-  <Contact />
+  <section id="contact" aria-labelledby="contact-title">
+    <ContactFormSection />
+  </section>
 </Layout>

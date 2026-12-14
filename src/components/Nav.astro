@@ -6,7 +6,7 @@ const links = [
   { label: 'Work', href: '/#work', current: true },
   { label: 'Process', href: '/#process' },
   { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Contact', href: '/contact' },
 ];
 const languages = ['EN', 'PL', 'UA'];
 ---
@@ -30,7 +30,7 @@ const languages = ['EN', 'PL', 'UA'];
     <ul class="languages" aria-label="Language">
       {languages.map((code) => <li aria-current={code === 'EN' ? 'true' : undefined}>{code}</li>)}
     </ul>
-    <Button href="/#contact">Let's talk</Button>
+    <Button href="/contact">Let's talk</Button>
   </div>
 </header>
 

@@ -1,13 +1,25 @@
 ---
+// A link when `href` is given, otherwise a button (extra attributes pass through to it).
 interface Props {
-  href: string;
+  href?: string;
   variant?: 'primary' | 'secondary';
+  [attr: string]: unknown;
 }
 
-const { href, variant = 'secondary' } = Astro.props;
+const { href, variant = 'secondary', ...attrs } = Astro.props;
 ---
 
-<a href={href} class:list={['button', variant]}><slot /></a>
+{
+  href ? (
+    <a href={href} class:list={['button', variant]} {...attrs}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class:list={['button', variant]} {...attrs}>
+      <slot />
+    </button>
+  )
+}
 
 <style>
   .button {
@@ -15,11 +27,16 @@ const { href, variant = 'secondary' } = Astro.props;
     align-items: center;
     padding: var(--space-m) calc(28 * var(--u));
     border-radius: var(--radius-control);
+    font-family: inherit;
     font-size: var(--font-button-size);
     font-weight: var(--font-button-weight);
     line-height: var(--font-button-line);
     white-space: nowrap;
     transition: filter 0.2s, background-color 0.2s;
+  }
+
+  button.button {
+    cursor: pointer;
   }
 
   .primary {

@@ -1,0 +1,234 @@
+---
+import Button from '../Button.astro';
+import Eyebrow from '../Eyebrow.astro';
+import { CONTACT_EMAIL, contactPage as t } from '../../lib/contact';
+
+// Social profiles aren't set up yet, so those rows have no link.
+const others = [t.rows.linkedin, t.rows.behance, t.rows.telegram];
+---
+
+<div class="intro">
+  <div class="head">
+    <div class="text">
+      <Eyebrow number="01">{t.eyebrow}</Eyebrow>
+      <h1 id="contact-intro-title"><span>{t.title}<i>.</i></span></h1>
+      <p class="lead">{t.lead}</p>
+      <p class="note">{t.note}</p>
+    </div>
+
+    <aside class="card" aria-label={t.response.label}>
+      <p class="card-label">{t.response.label}</p>
+      <p class="card-value">{t.response.value}</p>
+      <p class="card-text">{t.response.text}</p>
+    </aside>
+  </div>
+
+  <ul class="rows">
+    <li class="row" data-copy-email={CONTACT_EMAIL}>
+      <span class="label">{t.rows.email}</span>
+      <a class="value" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      <Button data-copy-button>{t.copy}</Button>
+      <span class="status" role="status" data-copy-status></span>
+    </li>
+    {
+      others.map((name) => (
+        <li class="row">
+          <span class="label">{name}</span>
+          <span class="value pending">{t.soon}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  import { contactPage as t } from '../../lib/contact';
+
+  async function copyText(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // No clipboard access (older browser or plain http): fall back to selecting a hidden field.
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      const ok = document.execCommand('copy');
+      field.remove();
+      return ok;
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((root) => {
+    const button = root.querySelector<HTMLButtonElement>('[data-copy-button]');
+    const status = root.querySelector<HTMLElement>('[data-copy-status]');
+    if (!button || !status) return;
+    let timer: number | undefined;
+
+    button.addEventListener('click', async () => {
+      if (!(await copyText(root.dataset.copyEmail ?? ''))) return;
+      button.textContent = t.copied;
+      status.textContent = t.copied;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = t.copy;
+        status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>
+
+<style>
+  .intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: calc(64 * var(--u));
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(96 * var(--u)) calc(80 * var(--u)) calc(64 * var(--u));
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: calc(64 * var(--u));
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  h1 {
+    font-family: var(--family-display);
+    font-size: calc(var(--font-display-size) * 0.75);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    line-height: var(--font-display-line);
+  }
+
+  h1 i {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  .lead {
+    color: var(--color-text);
+    font-size: var(--font-lead-size);
+    font-weight: var(--font-lead-weight);
+    line-height: var(--font-lead-line);
+  }
+
+  .note {
+    max-width: calc(600 * var(--u));
+    color: var(--color-text-muted);
+    font-size: var(--font-body-size);
+    line-height: var(--font-body-line);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: var(--space-xl);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .card-label {
+    color: var(--color-accent);
+    font-size: var(--font-caption-size);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: var(--font-caption-line);
+    text-transform: uppercase;
+  }
+
+  .card-value {
+    font-family: var(--family-display);
+    font-size: var(--font-heading-size);
+    font-weight: var(--font-display-weight);
+    line-height: var(--font-heading-line);
+  }
+
+  .card-text {
+    color: var(--color-text-muted);
+    font-size: var(--font-body-size);
+    line-height: var(--font-body-line);
+  }
+
+  .rows {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+    align-items: center;
+    gap: var(--space-l);
+    padding: var(--space-l) 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .label {
+    color: var(--color-accent);
+    font-size: var(--font-caption-size);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: var(--font-caption-line);
+    text-transform: uppercase;
+  }
+
+  .value {
+    font-size: var(--font-lead-size);
+    font-weight: var(--font-label-weight);
+    line-height: var(--font-lead-line);
+    overflow-wrap: anywhere;
+  }
+
+  a.value {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  .pending {
+    color: var(--color-text-muted);
+    font-weight: var(--font-body-weight);
+  }
+
+  /* Announced to screen readers only; the button label already shows the result. */
+  .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  @media (max-width: 899px) {
+    .intro {
+      gap: 40px;
+      padding: 64px 24px 40px;
+    }
+
+    .head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: start;
+      gap: var(--space-xs);
+    }
+  }
+</style>
