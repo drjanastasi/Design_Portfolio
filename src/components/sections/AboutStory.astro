@@ -1,0 +1,77 @@
+---
+---
+
+<section class="story" id="about-story" aria-labelledby="about-story-title">
+  <h2 id="about-story-title">
+    <span>MY</span>
+    <span>PATH<i>.</i></span>
+  </h2>
+
+  <div class="text">
+    <p>
+      I'm studying programming at university, and last year it included a UX/UI design course.
+      Design stayed with me after it, so I moved on to courses at GoIT.
+    </p>
+    <p>
+      After the courses I did practice at VirtusLab, where I worked side by side with developers.
+      Three of my projects, Old Lion Publishing, the fitness app and Lviv Croissants, I made as
+      part of a team.
+    </p>
+  </div>
+</section>
+
+<style>
+  .story {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: calc(64 * var(--u));
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(96 * var(--u)) calc(80 * var(--u));
+    border-top: 1px solid var(--color-line);
+  }
+
+  h2 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    font-family: var(--family-display);
+    font-size: var(--font-display-size);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    line-height: var(--font-display-line);
+  }
+
+  h2 i {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .text p {
+    max-width: calc(600 * var(--u));
+    color: var(--color-text-muted);
+    font-size: var(--font-lead-size);
+    font-weight: var(--font-lead-weight);
+    line-height: var(--font-lead-line);
+  }
+
+  @media (max-width: 899px) {
+    .story {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding: 64px 24px;
+    }
+
+    h2 {
+      gap: 0.25em;
+    }
+  }
+</style>

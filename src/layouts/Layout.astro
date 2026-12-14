@@ -3,6 +3,8 @@ import '@fontsource-variable/unbounded';
 import '@fontsource-variable/manrope';
 import '../styles/global.css';
 import Glows from '../components/Glows.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
@@ -23,6 +25,39 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <Glows />
+    <div class="top">
+      <div class="frame">
+        <slot name="backdrop" />
+        <Nav />
+      </div>
+    </div>
     <slot />
+    <Footer />
   </body>
 </html>
+
+<style>
+  /* Clip only sideways: the hero's glows reach past the screen edges, and the bottom one must
+     fade out into the next section rather than end in a hard edge. */
+  .top {
+    overflow-x: clip;
+  }
+
+  /* The same centred 1440px frame the hero used to have; the hero's glows are placed against it. */
+  .frame {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(72 * var(--u)) calc(80 * var(--u)) 0;
+  }
+
+  .frame > :global(header) {
+    position: relative;
+  }
+
+  @media (max-width: 899px) {
+    .frame {
+      padding: 32px 24px 0;
+    }
+  }
+</style>

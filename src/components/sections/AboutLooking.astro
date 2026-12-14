@@ -1,0 +1,83 @@
+---
+import FactsPanel from '../FactsPanel.astro';
+
+const facts = [
+  { label: 'Role', value: 'Full-time', note: 'Product designer' },
+  { label: 'Format', value: 'Remote', note: 'Ukraine and Europe; hybrid in Poland' },
+  { label: 'Companies', value: 'International', note: 'Also Polish and Ukrainian teams' },
+  { label: 'Teams', value: 'Product & agency', note: 'Either works for me' },
+];
+const tools = ['Figma', 'Photoshop', 'Illustrator'];
+---
+
+<section class="looking" id="about-looking" aria-labelledby="about-looking-title">
+  <div class="text">
+    <h2 id="about-looking-title">
+      <span>WHAT I'M</span>
+      <span>AFTER<i>.</i></span>
+    </h2>
+    <p>
+      I am looking for a full-time place in a team where I can follow a product from the first idea
+      to release and beyond. Remote work suits me anywhere in Ukraine and Europe, and in Poland I
+      am open to hybrid: Kielce, Kraków or Warsaw.
+    </p>
+  </div>
+
+  <FactsPanel facts={facts} tools={tools} />
+</section>
+
+<style>
+  .looking {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: calc(64 * var(--u));
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(96 * var(--u)) calc(80 * var(--u));
+    border-top: 1px solid var(--color-line);
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  h2 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    font-family: var(--family-display);
+    font-size: var(--font-display-size);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    line-height: var(--font-display-line);
+  }
+
+  h2 i {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  .text p {
+    max-width: calc(600 * var(--u));
+    color: var(--color-text-muted);
+    font-size: var(--font-lead-size);
+    font-weight: var(--font-lead-weight);
+    line-height: var(--font-lead-line);
+  }
+
+  @media (max-width: 899px) {
+    .looking {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding: 64px 24px;
+    }
+
+    h2 {
+      gap: 0.25em;
+    }
+  }
+</style>

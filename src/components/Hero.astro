@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 // Temporary photo, to be replaced later.
 import photo from '../assets/photo-temp.webp';
 import Button from './Button.astro';
-import Nav from './Nav.astro';
 import WorkItem from './WorkItem.astro';
 
 const work = [
@@ -15,15 +14,6 @@ const work = [
 
 <div class="hero">
   <div class="canvas">
-    <div class="glow glow-top" aria-hidden="true">
-      <img src="/assets/glow-top.svg" width="1120" height="1120" alt="" />
-    </div>
-    <div class="glow glow-bottom" aria-hidden="true">
-      <img src="/assets/glow-bottom.svg" width="918" height="918" alt="" />
-    </div>
-
-    <Nav />
-
     <main class="content">
       <div class="headline">
         <p class="badge">Open to full-time roles · Remote or hybrid in Poland</p>
@@ -68,48 +58,22 @@ const work = [
 <style>
   .hero {
     position: relative;
-    min-height: max(100vh, calc(980 * var(--u)));
-    /* Clip only sideways: the bottom glow must fade out into the next section, not end in a hard edge. */
-    overflow-x: clip;
+    /* The header (Layout) sits above the hero, so it counts towards the same screen height. */
+    min-height: calc(max(100vh, calc(980 * var(--u))) - var(--header-h));
   }
 
-  /* Glows are placed against the centred 1440px frame but only clipped by .hero. */
   .canvas {
     position: relative;
     max-width: 1440px;
     margin: 0 auto;
-    padding: calc(72 * var(--u)) calc(80 * var(--u)) calc(96 * var(--u));
+    /* No top padding: the header above it already carries the page's top spacing.
+       flow-root keeps the content's top margin inside the hero instead of collapsing out of it. */
+    display: flow-root;
+    padding: 0 calc(80 * var(--u)) calc(96 * var(--u));
   }
 
-  .canvas > :global(header),
   .content {
     position: relative;
-  }
-
-  .glow {
-    position: absolute;
-    pointer-events: none;
-  }
-
-  .glow img {
-    display: block;
-    width: calc(var(--size) * var(--u));
-    height: calc(var(--size) * var(--u));
-  }
-
-  .glow-top {
-    --size: 1120;
-    top: calc(-470 * var(--u));
-    left: calc(50% + 62 * var(--u));
-  }
-
-  .glow-bottom {
-    --size: 918;
-    top: calc(439 * var(--u));
-    left: calc(50% - 1060 * var(--u));
-  }
-
-  .content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) calc(572 * var(--u));
     row-gap: calc(40 * var(--u));
@@ -207,7 +171,7 @@ const work = [
 
   @media (max-width: 899px) {
     .canvas {
-      padding: 32px 24px 64px;
+      padding: 0 24px 64px;
     }
 
     .content {
@@ -218,18 +182,6 @@ const work = [
 
     h1 {
       gap: 0.25em;
-    }
-
-    /* The desktop offsets are tied to the centred 1440px frame and land off-screen here. */
-    .glow-top {
-      top: -300px;
-      right: -420px;
-      left: auto;
-    }
-
-    .glow-bottom {
-      top: 380px;
-      left: -300px;
     }
 
     .work {

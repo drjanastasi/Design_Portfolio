@@ -1,0 +1,73 @@
+---
+import Button from '../Button.astro';
+---
+
+<section class="cta" id="about-contact" aria-labelledby="about-contact-title">
+  <h2 id="about-contact-title">
+    <span>LET'S TALK<i>.</i></span>
+  </h2>
+  <p>Hiring a product designer? Write to me and I will answer.</p>
+  <div class="ctas">
+    <Button href="/#contact" variant="primary">Write to me</Button>
+    <Button href="/#work">See the work</Button>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(96 * var(--u)) calc(80 * var(--u)) calc(120 * var(--u));
+    border-top: 1px solid var(--color-line);
+  }
+
+  h2 {
+    font-family: var(--family-display);
+    font-size: var(--font-display-size);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    line-height: var(--font-display-line);
+  }
+
+  h2 i {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  p {
+    max-width: calc(600 * var(--u));
+    color: var(--color-text-muted);
+    font-size: var(--font-lead-size);
+    font-weight: var(--font-lead-weight);
+    line-height: var(--font-lead-line);
+  }
+
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+  }
+
+  /* From 1024px the closing call to action is centred. */
+  @media (min-width: 1024px) {
+    .cta {
+      align-items: center;
+      text-align: center;
+    }
+
+    .ctas {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .cta {
+      padding: 64px 24px 80px;
+    }
+  }
+</style>

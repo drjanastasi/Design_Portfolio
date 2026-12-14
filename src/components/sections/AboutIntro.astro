@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+// Temporary photo, to be replaced later (same file as the hero).
+import photo from '../../assets/photo-temp.webp';
+---
+
+<section class="intro" id="about-intro" aria-labelledby="about-intro-title">
+  <div class="text">
+    <h1 id="about-intro-title">
+      <span>ABOUT</span>
+      <span>ME<i>.</i></span>
+    </h1>
+    <p>
+      Hi, I'm <strong>Anastasiia Romashchenko</strong>, a product designer based in Poland. I like
+      to start a project, take it all the way to release and keep supporting it afterwards.
+    </p>
+    <p>
+      I enjoy working in a team and feel at ease talking to developers, since I understand the
+      basics on their side. My mind is analytical, and I work on e-commerce and mobile products.
+    </p>
+  </div>
+
+  <Image
+    class="media"
+    src={photo}
+    alt="Anastasiia Romashchenko"
+    widths={[600, 960]}
+    sizes="(max-width: 899px) calc(100vw - 48px), min(572px, 40vw)"
+    quality={90}
+    loading="eager"
+  />
+</section>
+
+<style>
+  .intro {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(572 * var(--u));
+    align-items: center;
+    gap: calc(64 * var(--u));
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(72 * var(--u)) calc(80 * var(--u)) calc(96 * var(--u));
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xl);
+  }
+
+  h1 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    font-family: var(--family-display);
+    font-size: var(--font-display-size);
+    font-weight: var(--font-display-weight);
+    letter-spacing: var(--font-display-tracking);
+    line-height: var(--font-display-line);
+  }
+
+  h1 i {
+    color: var(--color-accent);
+    font-style: normal;
+  }
+
+  .text p {
+    max-width: calc(600 * var(--u));
+    color: var(--color-text-muted);
+    font-size: var(--font-lead-size);
+    font-weight: var(--font-lead-weight);
+    line-height: var(--font-lead-line);
+  }
+
+  .text strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .media {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio-portrait);
+    border-radius: var(--radius-card);
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+
+  @media (max-width: 899px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding: 48px 24px 64px;
+    }
+
+    h1 {
+      gap: 0.25em;
+    }
+  }
+</style>

@@ -3,6 +3,9 @@
   /* One design pixel of the 1440px Figma frame; shrinks on narrower screens. */
   --u: min(1px, calc(100vw / 1440));
 
+  /* Height of the shared header block in Layout: top spacing plus the nav (68 design px; 95px when it wraps on narrow screens). */
+  --header-h: calc((72 + 68) * var(--u));
+
   /* Colour */
   --color-canvas: #0a0f1c; /* page background; text on accent or danger */
   --color-surface: #111a2e; /* cards, badge, secondary button */
@@ -120,6 +123,7 @@ a:focus-visible {
 @media (max-width: 899px) {
   :root {
     --u: 0.75px;
+    --header-h: 127px; /* 32px top spacing + the wrapped nav, 95px */
     /* "DESIGNER." is the longest line; keep it inside the screen. */
     --font-display-size: min(72px, calc((100vw - 48px) / 6.8));
   }
